@@ -20,6 +20,8 @@ import {
 const ANSWER_DURATION = 180;
 const KEY_PHRASES_DURATION = 240;
 
+const QUIZ_READY_DURATION = 240;
+
 const TOPIC_NARRATION_AUDIO_SRC = "audio/narration-topic.mp3";
 const SHADOWING_AUDIO_SRC = "audio/shadowing-english.mp3";
 
@@ -56,6 +58,7 @@ export const MainVideo: React.FC = () => {
         // slides.ts の2枚目が「今日の話題」
         const isTopicSlide = index === 1;
         const isShadowingSlide = isShadowingAudioSlide(slide);
+        const isShadowingIntroSlide = index === 2;
 
         const durationInFrames = isTopicSlide
           ? getTopicNarrationDurationFrames()
@@ -78,6 +81,29 @@ export const MainVideo: React.FC = () => {
             {isShadowingSlide && (
               <Audio src={staticFile(SHADOWING_AUDIO_SRC)} />
             )}
+
+            {isShadowingIntroSlide && (
+              <>
+                <Sequence from={30}>
+                  <Audio src={staticFile("audio/jp_001.mp3")} />
+                </Sequence>
+
+                <Sequence from={150}>
+                  <Audio src={staticFile("audio/jp_002.mp3")} />
+                </Sequence>
+              </>
+            )}
+            {index === 5 && (
+  <>
+    <Sequence from={0}>
+      <Audio src={staticFile("audio/jp_003.mp3")} />
+    </Sequence>
+
+    <Sequence from={120}>
+      <Audio src={staticFile("audio/jp_004.mp3")} />
+    </Sequence>
+  </>
+)}
 
             {renderFixedSlide(slide)}
           </Sequence>
@@ -139,14 +165,26 @@ export const MainVideo: React.FC = () => {
       {quizReadySlide &&
         (() => {
           const from = currentFrame;
-          currentFrame += quizReadySlide.durationInFrames;
+          currentFrame += QUIZ_READY_DURATION;
 
           return (
             <Sequence
               key="quiz-ready"
               from={from}
-              durationInFrames={quizReadySlide.durationInFrames}
+              durationInFrames={QUIZ_READY_DURATION}
             >
+              <Sequence from={0}>
+                <Audio src={staticFile("audio/jp_005.mp3")} />
+              </Sequence>
+
+              <Sequence from={90}>
+                <Audio src={staticFile("audio/jp_006.mp3")} />
+              </Sequence>
+
+              <Sequence from={135}>
+                <Audio src={staticFile("audio/jp_007.mp3")} />
+              </Sequence>
+
               {renderFixedSlide(quizReadySlide)}
             </Sequence>
           );
@@ -157,27 +195,27 @@ export const MainVideo: React.FC = () => {
 
         const quizAudioSrc = `audio/narration-q${quiz.questionNumber}.mp3`;
         const durationInFrames = getQuizNarrationDurationFrames(
-        quiz.questionNumber
-      );
+          quiz.questionNumber
+        );
 
-      currentFrame += durationInFrames;
+        currentFrame += durationInFrames;
 
-      return (
-        <Sequence
-          key={`quiz-${quiz.questionNumber}`}
-          from={from}
-          durationInFrames={durationInFrames}
-        >
-        <Audio src={staticFile(quizAudioSrc)} />
+        return (
+          <Sequence
+            key={`quiz-${quiz.questionNumber}`}
+            from={from}
+            durationInFrames={durationInFrames}
+          >
+            <Audio src={staticFile(quizAudioSrc)} />
 
-        <QuizSlide
-          questionNumber={quiz.questionNumber}
-          question={quiz.question}
-          choices={quiz.choices}
-        />
-        </Sequence>
-      );
-    })}
+            <QuizSlide
+              questionNumber={quiz.questionNumber}
+              question={quiz.question}
+              choices={quiz.choices}
+            />
+          </Sequence>
+        );
+      })}
 
       {(() => {
         const from = currentFrame;
@@ -200,29 +238,53 @@ export const MainVideo: React.FC = () => {
 
         return (
           <Sequence
-            key="key-phrases"
-            from={from}
-            durationInFrames={KEY_PHRASES_DURATION}
-          >
-            <KeyPhrasesSlide phrases={keyPhraseData} />
-          </Sequence>
+  key="key-phrases"
+  from={from}
+  durationInFrames={KEY_PHRASES_DURATION}
+>
+  <Sequence from={0}>
+    <Audio src={staticFile("audio/jp_008.mp3")} />
+  </Sequence>
+
+  <Sequence from={120}>
+    <Audio src={staticFile("audio/jp_009.mp3")} />
+  </Sequence>
+
+  <KeyPhrasesSlide phrases={keyPhraseData} />
+</Sequence>
         );
       })()}
 
       {endingSlides.map((slide, index) => {
-        const from = currentFrame;
-        currentFrame += slide.durationInFrames;
+  const from = currentFrame;
+  currentFrame += slide.durationInFrames;
 
-        return (
-          <Sequence
-            key={`after-${index}`}
-            from={from}
-            durationInFrames={slide.durationInFrames}
-          >
-            {renderFixedSlide(slide)}
+  return (
+    <Sequence
+      key={`after-${index}`}
+      from={from}
+      durationInFrames={slide.durationInFrames}
+    >
+      {index === 0 && (
+        <>
+          <Sequence from={0}>
+            <Audio src={staticFile("audio/jp_010.mp3")} />
           </Sequence>
-        );
-      })}
+
+          <Sequence from={60}>
+            <Audio src={staticFile("audio/jp_011.mp3")} />
+          </Sequence>
+
+          <Sequence from={105}>
+            <Audio src={staticFile("audio/jp_012.mp3")} />
+          </Sequence>
+        </>
+      )}
+
+      {renderFixedSlide(slide)}
+    </Sequence>
+  );
+})}
     </>
   );
 };
