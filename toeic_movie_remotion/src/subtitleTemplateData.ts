@@ -37,7 +37,7 @@ export const subtitleTemplateData = [
   },
   {
     speaker: "TAKA",
-    english: "Bro, that's me. I watch one match and start saying, they need to press higher.",
+    english: "Bro, that's me. I watch one match and start saying, \"They need to press higher\".",
     japanese: "それ俺だわ。１試合見ただけで「もっと高い位置からプレスかけた方がいい」とか言い出す",
     englishAudioSrc: "audio/en-07.mp3",
   },
