@@ -1,0 +1,86 @@
+export const subtitleTemplateData = [
+  {
+    speaker: "TAKA",
+    english: "Yo, the World Cup finally started.",
+    japanese: "ねえ、ついにワールドカップ始まったな。",
+    englishAudioSrc: "audio/en-01.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "I know. My sleep schedule is already in danger.",
+    japanese: "わかる。もう睡眠リズムが危ない。",
+    englishAudioSrc: "audio/en-02.mp3",
+  },
+  {
+    speaker: "TAKA",
+    english: "Same. I’m not even a hardcore soccer fan, but I still want to watch it.",
+    japanese: "俺も。ガチのサッカーファンってわけじゃないけど、やっぱ見たくなる。",
+    englishAudioSrc: "audio/en-03.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "That’s the magic of the World Cup. Everyone suddenly becomes a soccer fan.",
+    japanese: "それがワールドカップの魔法だよな。みんな急にサッカーファンになる。",
+    englishAudioSrc: "audio/en-04.mp3",
+  },
+  {
+    speaker: "TAKA",
+    english: "Facts. Even people who never watch soccer start talking about it.",
+    japanese: "ほんとそれ。普段サッカー見ない人まで話し始める。",
+    englishAudioSrc: "audio/en-05.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "And then everyone acts like a coach.",
+    japanese: "で、みんな監督みたいなこと言い出すんだよな。",
+    englishAudioSrc: "audio/en-06.mp3",
+  },
+  {
+    speaker: "TAKA",
+    english: "Bro, that’s me. I watch one match and start saying, “They need to press higher.”",
+    japanese: "それ俺だわ。1試合見ただけで「もっと高い位置からプレスかけた方がいい」とか言い出す。",
+    englishAudioSrc: "audio/en-07.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "You don’t even know what that means.",
+    japanese: "お前、それ意味わかってないだろ。",
+    englishAudioSrc: "audio/en-08.mp3",
+  },
+  {
+    speaker: "TAKA",
+    english: "Not really. But it sounds smart.",
+    japanese: "あんまり。でも賢そうに聞こえるじゃん。",
+    englishAudioSrc: "audio/en-09.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "Fair enough. Honestly, I just like the atmosphere.",
+    japanese: "まあ、それはわかる。正直、俺は雰囲気が好きなんだよね。",
+    englishAudioSrc: "audio/en-10.mp3",
+  },
+  {
+    speaker: "TAKA",
+    english: "Same. The flags, the crowd, the drama… it feels huge.",
+    japanese: "俺も。国旗とか、観客とか、ドラマとか……規模がでかい感じがする。",
+    englishAudioSrc: "audio/en-11.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "Yeah. It’s more than just soccer. It feels like the whole world is watching together.",
+    japanese: "うん。サッカーだけじゃなくて、世界中が一緒に見てる感じがする。",
+    englishAudioSrc: "audio/en-12.mp3",
+  },
+  {
+    speaker: "TAKA",
+    english: "Exactly. That’s why I’ll probably stay up late again tonight.",
+    japanese: "まさにそれ。だから今日もたぶん夜更かしするわ。",
+    englishAudioSrc: "audio/en-13.mp3",
+  },
+  {
+    speaker: "YOSHI",
+    english: "Same here. Tomorrow’s gonna be rough.",
+    japanese: "俺も。明日きつそうだな。",
+    englishAudioSrc: "audio/en-14.mp3",
+  },
+] as const;
