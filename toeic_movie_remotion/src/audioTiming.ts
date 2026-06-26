@@ -6,6 +6,10 @@ export const FPS = 30;
 export const SUBTITLE_EXTRA_SECONDS = 1.5;
 export const SUBTITLE_EXTRA_FRAMES = SUBTITLE_EXTRA_SECONDS * FPS;
 
+// 今日の話題・シャドーイング・クイズ音声のあとに3秒残す
+export const NARRATION_EXTRA_SECONDS = 3;
+export const NARRATION_EXTRA_FRAMES = NARRATION_EXTRA_SECONDS * FPS;
+
 export const secondsToFrames = (seconds: number) => {
   return Math.ceil(seconds * FPS);
 };
@@ -27,13 +31,13 @@ export const getBilingualSubtitleDurationFrames = (audioSrc: string) => {
 };
 
 export const getShadowingDurationFrames = () => {
-  return getAudioDurationFrames("audio/shadowing-english.mp3");
+  return getAudioDurationFrames("audio/shadowing-english.mp3") + NARRATION_EXTRA_FRAMES;
 };
 
 export const getTopicNarrationDurationFrames = () => {
-  return getAudioDurationFrames("audio/narration-topic.mp3");
+  return getAudioDurationFrames("audio/narration-topic.mp3") + NARRATION_EXTRA_FRAMES;
 };
 
 export const getQuizNarrationDurationFrames = (questionNumber: number) => {
-  return getAudioDurationFrames(`audio/narration-q${questionNumber}.mp3`);
+  return getAudioDurationFrames(`audio/narration-q${questionNumber}.mp3`) + NARRATION_EXTRA_FRAMES;
 };

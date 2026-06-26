@@ -24,7 +24,7 @@ export const slides: SlideData[] = [
    {
     type: "basic",
     title: "実際にシャドーイング\nしてみよう",
-    subtitle: "まずは何も見ずによく聞いてやってみよう",
+    subtitle: "まずは何も見ずによく聞いてやってみよう\n※音声は2回流れます",
     durationInFrames: 3000,
   },
   {
