@@ -1,4 +1,4 @@
-import { Audio, Sequence, staticFile } from "remotion";
+import { Audio, Sequence, staticFile, interpolate } from "remotion";
 import { BasicSlide } from "./BasicSlide";
 import { TitleSlide } from "./TitleSlide";
 import { BlankSlide } from "./BlankSlide";
@@ -74,6 +74,7 @@ export const MainVideo: React.FC = () => {
         const from = currentFrame;
 
         // slides.ts の2枚目が「今日の話題」
+        const isTitleSlide = index === 0;
         const isTopicSlide = index === 1;
         const isShadowingSlide = isShadowingAudioSlide(slide);
         const isShadowingIntroSlide = index === 2;
@@ -91,7 +92,7 @@ export const MainVideo: React.FC = () => {
             key={`before-${index}`}
             from={from}
             durationInFrames={durationInFrames}
-          >
+          > 
             {isTopicSlide && (
               <Audio src={staticFile(TOPIC_NARRATION_AUDIO_SRC)} />
             )}
