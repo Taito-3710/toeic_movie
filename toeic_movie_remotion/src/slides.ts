@@ -64,7 +64,7 @@ export const slides: SlideData[] = [
     type: "basic",
     title: "おつかれさまでした！",
     subtitle: "今日の英語を、もう一度声に出して\n復習してみよう",
-    durationInFrames: 600,
+    durationInFrames: 240,
     fadeOut: true,
   },
   {

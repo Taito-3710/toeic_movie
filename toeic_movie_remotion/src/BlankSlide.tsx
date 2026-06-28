@@ -1,4 +1,9 @@
-import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
 
 type BlankSlideProps = {
   durationInFrames: number;
@@ -12,35 +17,48 @@ export const BlankSlide = ({
   fadeOut,
 }: BlankSlideProps) => {
   const frame = useCurrentFrame();
-  const fadeFrames = 24;
 
-  const fadeInOpacity = fadeIn
-    ? interpolate(frame, [0, fadeFrames], [0, 1], {
+  // 30fps の 0.5秒 = 15フレーム
+  const fadeFrames = 15;
+
+  const fadeInDarkOpacity = fadeIn
+    ? interpolate(frame, [0, fadeFrames], [1, 0], {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
       })
-    : 1;
+    : 0;
 
-  const fadeOutOpacity = fadeOut
+  const fadeOutDarkOpacity = fadeOut
     ? interpolate(
         frame,
         [durationInFrames - fadeFrames, durationInFrames],
-        [1, 0],
+        [0, 1],
         {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         }
       )
-    : 1;
+    : 0;
 
-  const opacity = fadeInOpacity * fadeOutOpacity;
+  const darkOpacity = Math.max(fadeInDarkOpacity, fadeOutDarkOpacity);
 
   return (
     <AbsoluteFill
       style={{
-        opacity,
-        background: "linear-gradient(135deg, #111827, #1f2937)",
+        backgroundImage: `url(${staticFile("images/background1.png")})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundRepeat: "no-repeat",
       }}
-    />
+    >
+      <AbsoluteFill
+        style={{
+          backgroundColor: "black",
+          opacity: darkOpacity,
+          zIndex: 999,
+          pointerEvents: "none",
+        }}
+      />
+    </AbsoluteFill>
   );
 };

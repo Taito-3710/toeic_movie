@@ -24,34 +24,33 @@ export const BasicSlide: React.FC<BasicSlideProps> = ({
   fadeOut,
 }) => {
   const frame = useCurrentFrame();
-  const fadeFrames = 24;
+  const fadeFrames = 15;
   const slideDuration = durationInFrames ?? 150;
 
-  const fadeInOpacity = fadeIn
-    ? interpolate(frame, [0, fadeFrames], [0, 1], {
+  const fadeInDarkOpacity = fadeIn
+  ? interpolate(frame, [0, fadeFrames], [1, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    })
+  : 0;
+
+const fadeOutDarkOpacity = fadeOut
+  ? interpolate(
+      frame,
+      [slideDuration - fadeFrames, slideDuration],
+      [0, 1],
+      {
         extrapolateLeft: "clamp",
         extrapolateRight: "clamp",
-      })
-    : 1;
+      }
+    )
+  : 0;
 
-  const fadeOutOpacity = fadeOut
-    ? interpolate(
-        frame,
-        [slideDuration - fadeFrames, slideDuration],
-        [1, 0],
-        {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        }
-      )
-    : 1;
-
-  const opacity = fadeInOpacity * fadeOutOpacity;
+const darkOpacity = Math.max(fadeInDarkOpacity, fadeOutDarkOpacity);
 
   return (
     <AbsoluteFill
       style={{
-        opacity,
         backgroundImage: `url(${staticFile("images/background1.png")})`,
         backgroundSize: "cover",
         backgroundPosition: "center",
@@ -126,7 +125,16 @@ export const BasicSlide: React.FC<BasicSlideProps> = ({
             {body}
           </p>
         )}
-      </div>
+            </div>
+
+      <AbsoluteFill
+        style={{
+          backgroundColor: "black",
+          opacity: darkOpacity,
+          zIndex: 999,
+          pointerEvents: "none",
+        }}
+      />
     </AbsoluteFill>
   );
 };
