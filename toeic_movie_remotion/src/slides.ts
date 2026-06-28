@@ -13,7 +13,7 @@ export const slides: SlideData[] = [
     type: "title",
     title: "話せるから聞こえる\n英会話シャドーイング",
     subtitle: "声に出すから、リアルな映画が耳に入る",
-    durationInFrames: 3000,
+    durationInFrames: 300,
   },
   {
   type: "basic",
@@ -25,7 +25,7 @@ export const slides: SlideData[] = [
     type: "basic",
     title: "実際にシャドーイング\nしてみよう",
     subtitle: "まずは何も見ずによく聞いてやってみよう\n※音声は2回流れます",
-    durationInFrames: 3000,
+    durationInFrames: 270,
   },
   {
     type: "basic",
@@ -43,19 +43,19 @@ export const slides: SlideData[] = [
     type: "basic",
     title: "英文を確認しながら\nシャドーイング",
     subtitle: "次は英語字幕を見ながら、\n声に出して練習してみよう",
-    durationInFrames: 150,
+    durationInFrames: 240,
   },
   {
     type: "basic",
     title: "次は確認問題",
     subtitle: "何も見ずに問題を解いてみよう。",
-    durationInFrames: 120,
+    durationInFrames: 160,
   },
   {
     type: "basic",
     title: "おつかれさまでした！",
     subtitle: "今日の英語を、もう一度声に出して\n復習してみよう",
-    durationInFrames: 150,
+    durationInFrames: 600,
   },
 ];
 

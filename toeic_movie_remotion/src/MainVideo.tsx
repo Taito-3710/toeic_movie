@@ -17,8 +17,8 @@ import {
   getQuizNarrationDurationFrames,
 } from "./audioTiming";
 
-const ANSWER_DURATION = 180;
-const KEY_PHRASES_DURATION = 240;
+const ANSWER_DURATION = 360;
+const KEY_PHRASES_DURATION = 360;
 
 const QUIZ_READY_DURATION = 240;
 
