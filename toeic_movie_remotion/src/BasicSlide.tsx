@@ -1,17 +1,53 @@
-import { AbsoluteFill, staticFile } from "remotion";
+import {
+  AbsoluteFill,
+  interpolate,
+  staticFile,
+  useCurrentFrame,
+} from "remotion";
 import { CharacterLayer } from "./CharacterLayer";
 
 type BasicSlideProps = {
   title: string;
   subtitle?: string;
   body?: string;
+  durationInFrames?: number;
+  fadeIn?: boolean;
+  fadeOut?: boolean;
 };
 
 export const BasicSlide: React.FC<BasicSlideProps> = ({
   title,
   subtitle,
   body,
+  durationInFrames,
+  fadeIn,
+  fadeOut,
 }) => {
+  const frame = useCurrentFrame();
+  const fadeFrames = 15;
+  const slideDuration = durationInFrames ?? 150;
+
+  const fadeInDarkOpacity = fadeIn
+  ? interpolate(frame, [0, fadeFrames], [1, 0], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    })
+  : 0;
+
+const fadeOutDarkOpacity = fadeOut
+  ? interpolate(
+      frame,
+      [slideDuration - fadeFrames, slideDuration],
+      [0, 1],
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      }
+    )
+  : 0;
+
+const darkOpacity = Math.max(fadeInDarkOpacity, fadeOutDarkOpacity);
+
   return (
     <AbsoluteFill
       style={{
@@ -26,7 +62,8 @@ export const BasicSlide: React.FC<BasicSlideProps> = ({
           '"Yu Gothic", "YuGothic", "Hiragino Sans", "Meiryo", sans-serif',
       }}
     >
-        <CharacterLayer />
+      <CharacterLayer />
+
       <div
         style={{
           width: 840,
@@ -88,7 +125,16 @@ export const BasicSlide: React.FC<BasicSlideProps> = ({
             {body}
           </p>
         )}
-      </div>
+            </div>
+
+      <AbsoluteFill
+        style={{
+          backgroundColor: "black",
+          opacity: darkOpacity,
+          zIndex: 999,
+          pointerEvents: "none",
+        }}
+      />
     </AbsoluteFill>
   );
 };

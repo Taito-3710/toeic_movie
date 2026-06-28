@@ -9,8 +9,12 @@ import {
   getQuizNarrationDurationFrames,
 } from "./audioTiming";
 
-const isShadowingAudioSlide = (title: string) => {
-  return title === "シャドーイング①" || title === "シャドーイング②";
+const isShadowingAudioSlide = (slide: (typeof slides)[number]) => {
+  if (slide.type === "blank") {
+    return false;
+  }
+
+  return slide.title === "シャドーイング①" || slide.title === "シャドーイング②";
 };
 
 export const getVideoDurationInFrames = () => {
@@ -24,7 +28,7 @@ export const getVideoDurationInFrames = () => {
   const slide = beforeSubtitleSlides[i];
   const isTopicSlide = i === 1;
 
-  if (isShadowingAudioSlide(slide.title)) {
+  if (isShadowingAudioSlide(slide)) {
     total += getShadowingDurationFrames();
   } else if (isTopicSlide) {
     total += getTopicNarrationDurationFrames();
@@ -42,15 +46,15 @@ export const getVideoDurationInFrames = () => {
   }
 
   if (quizReadySlide) {
-    total += quizReadySlide.durationInFrames;
+    total += 240;
   }
 
   for (const quiz of quizData) {
   total += getQuizNarrationDurationFrames(quiz.questionNumber);
   }
 
-total += 180; // Answer
-total += 240; // Key Phrases
+total += 360; // Answer
+total += 360; // Key Phrases
 
   for (const slide of endingSlides) {
     total += slide.durationInFrames;
