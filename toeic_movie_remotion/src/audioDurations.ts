@@ -13,10 +13,10 @@ export const audioDurations = {
   "audio/en-12.mp3": 4.052,
   "audio/en-13.mp3": 3.568,
   "audio/en-14.mp3": 1.846,
-  "audio/shadowing-english.mp3": 62.194,
+  "audio/narration-q1.mp3": 46.704,
+  "audio/narration-q2.mp3": 55.992,
   "audio/narration-topic.mp3": 24.277,
-  "audio/narration-q1.mp3": 21.017,
-  "audio/narration-q2.mp3": 29.864
+  "audio/shadowing-english.mp3": 62.194,
 } as const;
 
 export type AudioSrc = keyof typeof audioDurations;
