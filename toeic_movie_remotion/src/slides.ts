@@ -1,12 +1,21 @@
 import { topicData } from "./topicData";
 
-export type SlideData = {
-  type: "title" | "basic";
-  title: string;
-  subtitle?: string;
-  body?: string;
-  durationInFrames: number;
-};
+export type SlideData =
+  | {
+      type: "title" | "basic";
+      title: string;
+      subtitle?: string;
+      body?: string;
+      durationInFrames: number;
+      fadeIn?: boolean;
+      fadeOut?: boolean;
+    }
+  | {
+      type: "blank";
+      durationInFrames: number;
+      fadeIn?: boolean;
+      fadeOut?: boolean;
+    };
 
 export const slides: SlideData[] = [
   {
@@ -56,6 +65,12 @@ export const slides: SlideData[] = [
     title: "おつかれさまでした！",
     subtitle: "今日の英語を、もう一度声に出して\n復習してみよう",
     durationInFrames: 600,
+    fadeOut: true,
   },
+  {
+    type: "blank",
+    durationInFrames: 300,
+    fadeIn: true,
+  }
 ];
 

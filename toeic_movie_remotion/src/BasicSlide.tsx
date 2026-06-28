@@ -5,12 +5,18 @@ type BasicSlideProps = {
   title: string;
   subtitle?: string;
   body?: string;
+  durationInFrames?: number;
+  fadeIn?: boolean;
+  fadeOut?: boolean;
 };
 
 export const BasicSlide: React.FC<BasicSlideProps> = ({
   title,
   subtitle,
   body,
+  durationInFrames,
+  fadeIn,
+  fadeOut,
 }) => {
   return (
     <AbsoluteFill

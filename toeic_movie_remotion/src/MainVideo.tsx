@@ -1,6 +1,7 @@
 import { Audio, Sequence, staticFile } from "remotion";
 import { BasicSlide } from "./BasicSlide";
 import { TitleSlide } from "./TitleSlide";
+import { BlankSlide } from "./BlankSlide";
 import { slides } from "./slides";
 import { subtitleTemplateData } from "./subtitleTemplateData";
 import { SubtitleSlide } from "./SubtitleSlide";
@@ -26,10 +27,24 @@ const TOPIC_NARRATION_AUDIO_SRC = "audio/narration-topic.mp3";
 const SHADOWING_AUDIO_SRC = "audio/shadowing-english.mp3";
 
 const isShadowingAudioSlide = (slide: (typeof slides)[number]) => {
+  if (slide.type === "blank") {
+    return false;
+  }
+
   return slide.title === "シャドーイング①" || slide.title === "シャドーイング②";
 };
 
 const renderFixedSlide = (slide: (typeof slides)[number]) => {
+  if (slide.type === "blank") {
+    return (
+      <BlankSlide
+        durationInFrames={slide.durationInFrames}
+        fadeIn={slide.fadeIn}
+        fadeOut={slide.fadeOut}
+      />
+    );
+  }
+
   if (slide.type === "title") {
     return <TitleSlide title={slide.title} subtitle={slide.subtitle} />;
   }
@@ -39,6 +54,9 @@ const renderFixedSlide = (slide: (typeof slides)[number]) => {
       title={slide.title}
       subtitle={slide.subtitle}
       body={slide.body}
+      durationInFrames={slide.durationInFrames}
+      fadeIn={slide.fadeIn}
+      fadeOut={slide.fadeOut}
     />
   );
 };
