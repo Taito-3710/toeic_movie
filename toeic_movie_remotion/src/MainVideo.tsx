@@ -264,7 +264,7 @@ export const MainVideo: React.FC = () => {
     <Audio src={staticFile("audio/jp_008.mp3")} />
   </Sequence>
 
-  <Sequence from={120}>
+  <Sequence from={75}>
     <Audio src={staticFile("audio/jp_009.mp3")} />
   </Sequence>
 

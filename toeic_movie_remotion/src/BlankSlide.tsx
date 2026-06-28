@@ -6,11 +6,11 @@ type BlankSlideProps = {
   fadeOut?: boolean;
 };
 
-export const BlankSlide: React.FC<BlankSlideProps> = ({
+export const BlankSlide = ({
   durationInFrames,
   fadeIn,
   fadeOut,
-}) => {
+}: BlankSlideProps) => {
   const frame = useCurrentFrame();
   const fadeFrames = 24;
 
