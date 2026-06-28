@@ -18,7 +18,7 @@ import {
   getQuizNarrationDurationFrames,
 } from "./audioTiming";
 
-const ANSWER_DURATION = 360;
+const ANSWER_DURATION = 240;
 const KEY_PHRASES_DURATION = 360;
 
 const QUIZ_READY_DURATION = 240;
@@ -71,13 +71,15 @@ export const MainVideo: React.FC = () => {
   return (
     <>
       {beforeSubtitleSlides.map((slide, index) => {
-        const from = currentFrame;
+  const from = currentFrame;
 
-        // slides.ts の2枚目が「今日の話題」
-        const isTitleSlide = index === 0;
-        const isTopicSlide = index === 1;
-        const isShadowingSlide = isShadowingAudioSlide(slide);
-        const isShadowingIntroSlide = index === 2;
+  // slides.ts の1枚目が「タイトル」
+  const isTitleSlide = index === 0;
+
+  // slides.ts の2枚目が「今日の話題」
+  const isTopicSlide = index === 1;
+  const isShadowingSlide = isShadowingAudioSlide(slide);
+  const isShadowingIntroSlide = index === 2;
 
         const durationInFrames = isTopicSlide
           ? getTopicNarrationDurationFrames()
@@ -87,15 +89,32 @@ export const MainVideo: React.FC = () => {
 
         currentFrame += durationInFrames;
 
-        return (
-          <Sequence
-            key={`before-${index}`}
-            from={from}
-            durationInFrames={durationInFrames}
-          > 
-            {isTopicSlide && (
-              <Audio src={staticFile(TOPIC_NARRATION_AUDIO_SRC)} />
-            )}
+       return (
+  <Sequence
+    key={`before-${index}`}
+    from={from}
+    durationInFrames={durationInFrames}
+  >
+    {isTitleSlide && (
+      <Audio
+        src={staticFile("audio/introbgm.mp3")}
+        volume={(frame) =>
+          interpolate(
+            frame,
+            [Math.max(0, durationInFrames - 45), durationInFrames],
+            [0.05, 0],
+            {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            }
+          )
+        }
+      />
+    )}
+
+    {isTopicSlide && (
+      <Audio src={staticFile(TOPIC_NARRATION_AUDIO_SRC)} />
+    )}
 
             {isShadowingSlide && (
               <Audio src={staticFile(SHADOWING_AUDIO_SRC)} />
@@ -130,11 +149,11 @@ export const MainVideo: React.FC = () => {
   <Audio src={staticFile("audio/jp_017_today_topic.mp3")} />
 </Sequence>
 
-    <Sequence from={420}>
+    <Sequence from={400}>
       <Audio src={staticFile("audio/018_No.7（ノーマル）_今日は何の話題かな.mp3")} />
     </Sequence>
 
-    <Sequence from={490}>
+    <Sequence from={460}>
   <Audio src={staticFile("audio/jp_019_lets_go.mp3")} />
 </Sequence>
   </>
@@ -280,28 +299,63 @@ export const MainVideo: React.FC = () => {
         );
       })()}
 
-      {(() => {
-        const from = currentFrame;
-        currentFrame += KEY_PHRASES_DURATION;
+     {(() => {
+  const from = currentFrame;
 
-        return (
-          <Sequence
-  key="key-phrases"
-  from={from}
-  durationInFrames={KEY_PHRASES_DURATION}
->
-  <Sequence from={0}>
-    <Audio src={staticFile("audio/jp_008.mp3")} />
-  </Sequence>
+  const endingBgmDurationInFrames =
+    KEY_PHRASES_DURATION +
+    endingSlides.reduce((total, slide) => {
+      return total + slide.durationInFrames;
+    }, 0);
 
-  <Sequence from={75}>
-    <Audio src={staticFile("audio/jp_009.mp3")} />
-  </Sequence>
+  currentFrame += KEY_PHRASES_DURATION;
 
-  <KeyPhrasesSlide phrases={keyPhraseData} />
-</Sequence>
-        );
-      })()}
+  return (
+    <>
+      <Sequence
+        key="ending-bgm"
+        from={from}
+        durationInFrames={endingBgmDurationInFrames}
+      >
+        <Audio
+          src={staticFile("audio/endingbgm.mp3")}
+          volume={(frame) =>
+            interpolate(
+              frame,
+              [
+                0,
+                30,
+                Math.max(0, endingBgmDurationInFrames - 45),
+                endingBgmDurationInFrames,
+              ],
+              [0, 0.05, 0.05, 0],
+              {
+                extrapolateLeft: "clamp",
+                extrapolateRight: "clamp",
+              }
+            )
+          }
+        />
+      </Sequence>
+
+      <Sequence
+        key="key-phrases"
+        from={from}
+        durationInFrames={KEY_PHRASES_DURATION}
+      >
+        <Sequence from={0}>
+          <Audio src={staticFile("audio/jp_008.mp3")} />
+        </Sequence>
+
+        <Sequence from={75}>
+          <Audio src={staticFile("audio/jp_009.mp3")} />
+        </Sequence>
+
+        <KeyPhrasesSlide phrases={keyPhraseData} />
+      </Sequence>
+    </>
+  );
+})()}
 
       {endingSlides.map((slide, index) => {
   const from = currentFrame;
