@@ -13,7 +13,7 @@ export const slides: SlideData[] = [
     type: "title",
     title: "話せるから聞こえる\n英会話シャドーイング",
     subtitle: "声に出すから、リアルな映画が耳に入る",
-    durationInFrames: 300,
+    durationInFrames: 600,
   },
   {
   type: "basic",

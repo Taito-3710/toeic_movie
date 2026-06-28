@@ -93,6 +93,33 @@ export const MainVideo: React.FC = () => {
                 </Sequence>
               </>
             )}
+            {index === 0 && (
+  <>
+    <Sequence from={30}>
+      <Audio src={staticFile("audio/014_No.7（ノーマル）_皆さん、こんにちは。.mp3")} />
+    </Sequence>
+
+    <Sequence from={100}>
+      <Audio src={staticFile("audio/015_No.7（ノーマル）_話せるから聞こえる….mp3")} />
+    </Sequence>
+
+  <Sequence from={190}>
+  <Audio src={staticFile("audio/jp_016_today_shadowing.mp3")} />
+</Sequence>
+
+   <Sequence from={290}>
+  <Audio src={staticFile("audio/jp_017_today_topic.mp3")} />
+</Sequence>
+
+    <Sequence from={420}>
+      <Audio src={staticFile("audio/018_No.7（ノーマル）_今日は何の話題かな.mp3")} />
+    </Sequence>
+
+    <Sequence from={490}>
+  <Audio src={staticFile("audio/jp_019_lets_go.mp3")} />
+</Sequence>
+  </>
+)}
             {index === 5 && (
   <>
     <Sequence from={0}>
@@ -223,12 +250,14 @@ export const MainVideo: React.FC = () => {
 
         return (
           <Sequence
-            key="answer"
-            from={from}
-            durationInFrames={ANSWER_DURATION}
-          >
-            <AnswerSlide quizzes={quizData} />
-          </Sequence>
+  key="answer"
+  from={from}
+  durationInFrames={ANSWER_DURATION}
+>
+  <Audio src={staticFile("audio/013_No.7（ノーマル）_答えを確認してね。.mp3")} />
+
+  <AnswerSlide quizzes={quizData} />
+</Sequence>
         );
       })()}
 
