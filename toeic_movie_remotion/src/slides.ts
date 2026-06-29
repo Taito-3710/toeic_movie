@@ -9,6 +9,7 @@ export type SlideData =
       durationInFrames: number;
       fadeIn?: boolean;
       fadeOut?: boolean;
+      showCharacters?: boolean;
     }
   | {
       type: "blank";
@@ -23,24 +24,29 @@ export const slides: SlideData[] = [
     title: "話せるから聞こえる\n英会話シャドーイング",
     subtitle: "声に出すから、リアルな映画が耳に入る",
     durationInFrames: 540,
+    showCharacters: false,
   },
   {
   type: "basic",
   title: topicData.title,
   body: topicData.body,
   durationInFrames: topicData.durationInFrames,
+  showCharacters: false,
   },
    {
     type: "basic",
     title: "実際にシャドーイング\nしてみよう",
     subtitle: "まずは何も見ずによく聞いてやってみよう\n※音声は2回流れます",
     durationInFrames: 270,
+    fadeOut: true,
+    showCharacters: false,
   },
   {
     type: "basic",
     title: "シャドーイング①",
     subtitle: "まずは何も見ずによく聞いてみよう",
     durationInFrames: 150,
+    fadeIn: true,
   },
   {
     type: "basic",

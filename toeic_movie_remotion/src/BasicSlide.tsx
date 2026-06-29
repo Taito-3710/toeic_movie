@@ -13,6 +13,7 @@ type BasicSlideProps = {
   durationInFrames?: number;
   fadeIn?: boolean;
   fadeOut?: boolean;
+  showCharacters?: boolean;
 };
 
 export const BasicSlide: React.FC<BasicSlideProps> = ({
@@ -22,6 +23,7 @@ export const BasicSlide: React.FC<BasicSlideProps> = ({
   durationInFrames,
   fadeIn,
   fadeOut,
+  showCharacters = true,
 }) => {
   const frame = useCurrentFrame();
   const fadeFrames = 15;
@@ -62,7 +64,7 @@ const darkOpacity = Math.max(fadeInDarkOpacity, fadeOutDarkOpacity);
           '"Yu Gothic", "YuGothic", "Hiragino Sans", "Meiryo", sans-serif',
       }}
     >
-      <CharacterLayer />
+      {showCharacters && <CharacterLayer />}
 
       <div
         style={{

@@ -4,11 +4,13 @@ import { CharacterLayer } from "./CharacterLayer";
 type TitleSlideProps = {
   title: string;
   subtitle?: string;
+  showCharacters?: boolean;
 };
 
 export const TitleSlide: React.FC<TitleSlideProps> = ({
   title,
   subtitle,
+  showCharacters = true,
 }) => {
   return (
     <AbsoluteFill
@@ -24,7 +26,7 @@ export const TitleSlide: React.FC<TitleSlideProps> = ({
           '"Yu Gothic", "YuGothic", "Hiragino Sans", "Meiryo", sans-serif',
       }}
     >
-      <CharacterLayer />
+      {showCharacters && <CharacterLayer />}
       <div
         style={{
           width: 840,

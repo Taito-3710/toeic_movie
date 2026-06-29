@@ -11,6 +11,8 @@ import { AnswerSlide } from "./AnswerSlide";
 import { keyPhraseData } from "./keyPhraseData";
 import { KeyPhrasesSlide } from "./KeyPhrasesSlide";
 import {
+  SUBTITLE_AUDIO_DELAY_FRAMES,
+  NARRATION_AUDIO_DELAY_FRAMES,
   getBilingualSubtitleDurationFrames,
   getEnglishSubtitleDurationFrames,
   getShadowingDurationFrames,
@@ -20,7 +22,6 @@ import {
 
 const ANSWER_DURATION = 360;
 const KEY_PHRASES_DURATION = 360;
-
 const QUIZ_READY_DURATION = 240;
 
 const TOPIC_NARRATION_AUDIO_SRC = "audio/narration-topic.mp3";
@@ -34,8 +35,11 @@ const isShadowingAudioSlide = (slide: (typeof slides)[number]) => {
   return slide.title === "シャドーイング①" || slide.title === "シャドーイング②";
 };
 
-const renderFixedSlide = (slide: (typeof slides)[number]) => {
-  if (slide.type === "blank") {
+const renderFixedSlide = (
+  slide: (typeof slides)[number],
+  showCharacters = true
+) => {
+if (slide.type === "blank") {
     return (
       <BlankSlide
         durationInFrames={slide.durationInFrames}
@@ -46,19 +50,26 @@ const renderFixedSlide = (slide: (typeof slides)[number]) => {
   }
 
   if (slide.type === "title") {
-    return <TitleSlide title={slide.title} subtitle={slide.subtitle} />;
-  }
-
   return (
-    <BasicSlide
+    <TitleSlide
       title={slide.title}
       subtitle={slide.subtitle}
-      body={slide.body}
-      durationInFrames={slide.durationInFrames}
-      fadeIn={slide.fadeIn}
-      fadeOut={slide.fadeOut}
+      showCharacters={showCharacters}
     />
   );
+}
+
+ return (
+  <BasicSlide
+    title={slide.title}
+    subtitle={slide.subtitle}
+    body={slide.body}
+    durationInFrames={slide.durationInFrames}
+    fadeIn={slide.fadeIn}
+    fadeOut={slide.fadeOut}
+    showCharacters={showCharacters}
+  />
+);
 };
 
 export const MainVideo: React.FC = () => {
@@ -80,6 +91,7 @@ export const MainVideo: React.FC = () => {
   const isTopicSlide = index === 1;
   const isShadowingSlide = isShadowingAudioSlide(slide);
   const isShadowingIntroSlide = index === 2;
+  const showCharacters = index >= 3;
 
         const durationInFrames = isTopicSlide
           ? getTopicNarrationDurationFrames()
@@ -113,11 +125,21 @@ export const MainVideo: React.FC = () => {
     )}
 
     {isTopicSlide && (
-      <Audio src={staticFile(TOPIC_NARRATION_AUDIO_SRC)} />
+      <Sequence
+        from={NARRATION_AUDIO_DELAY_FRAMES}
+        durationInFrames={durationInFrames - NARRATION_AUDIO_DELAY_FRAMES}
+      >
+        <Audio src={staticFile(TOPIC_NARRATION_AUDIO_SRC)} />
+      </Sequence>
     )}
 
             {isShadowingSlide && (
-              <Audio src={staticFile(SHADOWING_AUDIO_SRC)} />
+              <Sequence
+                from={NARRATION_AUDIO_DELAY_FRAMES}
+                durationInFrames={durationInFrames - NARRATION_AUDIO_DELAY_FRAMES}
+              >
+                <Audio src={staticFile(SHADOWING_AUDIO_SRC)} />
+              </Sequence>
             )}
 
             {isShadowingIntroSlide && (
@@ -170,14 +192,14 @@ export const MainVideo: React.FC = () => {
   </>
 )}
 
-            {renderFixedSlide(slide)}
+            {renderFixedSlide(slide, showCharacters)}
           </Sequence>
         );
       })}
 
-      {subtitleTemplateData.map((line, index) => {
-        const from = currentFrame;
-        const durationInFrames = getEnglishSubtitleDurationFrames(
+        {subtitleTemplateData.map((line, index) => {
+          const from = currentFrame;
+          const durationInFrames = getEnglishSubtitleDurationFrames(
           line.englishAudioSrc
         );
 
@@ -189,7 +211,12 @@ export const MainVideo: React.FC = () => {
             from={from}
             durationInFrames={durationInFrames}
           >
-            <Audio src={staticFile(line.englishAudioSrc)} />
+            <Sequence
+              from={SUBTITLE_AUDIO_DELAY_FRAMES}
+              durationInFrames={durationInFrames - SUBTITLE_AUDIO_DELAY_FRAMES}
+>
+              <Audio src={staticFile(line.englishAudioSrc)} />
+            </Sequence>
 
             <SubtitleSlide
               speaker={line.speaker}
@@ -201,7 +228,7 @@ export const MainVideo: React.FC = () => {
         );
       })}
 
-      {subtitleTemplateData.map((line, index) => {
+            {subtitleTemplateData.map((line, index) => {
         const from = currentFrame;
         const durationInFrames = getBilingualSubtitleDurationFrames(
           line.englishAudioSrc
@@ -215,7 +242,12 @@ export const MainVideo: React.FC = () => {
             from={from}
             durationInFrames={durationInFrames}
           >
-            <Audio src={staticFile(line.englishAudioSrc)} />
+            <Sequence
+              from={SUBTITLE_AUDIO_DELAY_FRAMES}
+              durationInFrames={durationInFrames - SUBTITLE_AUDIO_DELAY_FRAMES}
+            >
+              <Audio src={staticFile(line.englishAudioSrc)} />
+            </Sequence>
 
             <SubtitleSlide
               speaker={line.speaker}
