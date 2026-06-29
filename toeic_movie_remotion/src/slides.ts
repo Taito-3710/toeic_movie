@@ -69,7 +69,7 @@ export const slides: SlideData[] = [
   },
   {
     type: "blank",
-    durationInFrames: 300,
+    durationInFrames: 360,
     fadeIn: true,
   }
 ];

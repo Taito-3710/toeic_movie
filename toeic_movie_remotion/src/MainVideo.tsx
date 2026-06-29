@@ -18,7 +18,7 @@ import {
   getQuizNarrationDurationFrames,
 } from "./audioTiming";
 
-const ANSWER_DURATION = 240;
+const ANSWER_DURATION = 360;
 const KEY_PHRASES_DURATION = 360;
 
 const QUIZ_READY_DURATION = 240;
@@ -288,25 +288,25 @@ export const MainVideo: React.FC = () => {
 
         return (
           <Sequence
-  key="answer"
-  from={from}
-  durationInFrames={ANSWER_DURATION}
->
-  <Audio src={staticFile("audio/013_No.7（ノーマル）_答えを確認してね。.mp3")} />
+            key="answer"
+            from={from}
+            durationInFrames={ANSWER_DURATION}
+          >
+            <Audio src={staticFile("audio/013_No.7（ノーマル）_答えを確認してね。.mp3")} />
 
-  <AnswerSlide quizzes={quizData} />
-</Sequence>
+            <AnswerSlide quizzes={quizData} />
+          </Sequence>
         );
       })()}
 
      {(() => {
-  const from = currentFrame;
+        const from = currentFrame;
 
-  const endingBgmDurationInFrames =
-    KEY_PHRASES_DURATION +
-    endingSlides.reduce((total, slide) => {
-      return total + slide.durationInFrames;
-    }, 0);
+        const endingBgmDurationInFrames =
+        KEY_PHRASES_DURATION +
+        endingSlides.reduce((total, slide) => {
+          return total + slide.durationInFrames;
+        }, 0);
 
   currentFrame += KEY_PHRASES_DURATION;
 
@@ -318,24 +318,24 @@ export const MainVideo: React.FC = () => {
         durationInFrames={endingBgmDurationInFrames}
       >
         <Audio
-          src={staticFile("audio/endingbgm.mp3")}
-          volume={(frame) =>
-            interpolate(
-              frame,
-              [
-                0,
-                30,
-                Math.max(0, endingBgmDurationInFrames - 45),
-                endingBgmDurationInFrames,
-              ],
-              [0, 0.05, 0.05, 0],
-              {
-                extrapolateLeft: "clamp",
-                extrapolateRight: "clamp",
-              }
-            )
-          }
-        />
+  src={staticFile("audio/endingbgm.mp3")}
+  volume={(frame) =>
+    interpolate(
+      frame,
+      [
+        0,
+        30,
+        Math.max(0, endingBgmDurationInFrames - 45),
+        endingBgmDurationInFrames,
+      ],
+      [0, 0.05, 0.05, 0],
+      {
+        extrapolateLeft: "clamp",
+        extrapolateRight: "clamp",
+      }
+    )
+  }
+/>
       </Sequence>
 
       <Sequence
