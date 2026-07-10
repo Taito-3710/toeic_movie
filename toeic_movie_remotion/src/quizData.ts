@@ -13,36 +13,41 @@ export type QuizData = {
 export const quizData: QuizData[] = [
   {
     questionNumber: 1,
-    question: "What is already in danger for YOSHI?",
+    question: "What is getting a lot of attention in Japan?",
     choices: [
-      { label: "A", text: "His wallet" },
-      { label: "B", text: "His sleep schedule" },
-      { label: "C", text: "His phone battery" },
-      { label: "D", text: "His homework" },
+      { label: "A", 
+        text: "The Bank of Japan’s policy decisions." },
+      { label: "B", 
+        text: "The cost of traveling abroad." },
+      { label: "C", 
+        text: "The results of a company survey." },
+      { label: "D", 
+        text: "The price of imported food." },
     ],
-    answer: "B",
+    answer: "A",
   },
   {
     questionNumber: 2,
-    question: "Why does TAKA say, “It sounds smart”?",
+    question: "What can higher interest rates affect?",
     choices: [
       {
         label: "A",
-        text: "Because he really understands soccer tactics",
+        text: "Public transportation and school schedules.",
       },
       {
         label: "B",
-        text: "Because he wants to sound like he knows soccer",
+        text: "Loans, savings, and business costs.",
       },
       {
         label: "C",
-        text: "Because he is a professional coach",
+        text: "Weather forecasts and energy use.",
       },
       {
         label: "D",
-        text: "Because he does not like soccer",
+        text: "Sports events and ticket prices.",
       },
     ],
     answer: "B",
   },
 ];
+

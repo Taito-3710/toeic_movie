@@ -7,10 +7,10 @@ export type TopicData = {
 export const topicData: TopicData = {
   title: "今日の話題",
   body:
-    "The FIFA World Cup is finally here.\n" +
-    "This year, it is hosted by the United States, Canada, and Mexico.\n" +
-    "More teams are playing than ever before.\n" +
-    "Even people who do not usually watch soccer can enjoy the excitement.\n" +
-    "For many fans in Japan, the hard part is staying up late to watch the games.",
-  durationInFrames: 240,
+        "Recently, Japan’s interest rates have become an important economic topic.\n" +
+        "The Bank of Japan’s policy decisions are getting a lot of attention\n" +
+        "Some people are worried about inflation, while others are concerned about the economy.\n" +
+        "Higher interest rates can affect loans, savings, and business costs.\n" +
+        "This is why money news can be closely connected to our daily lives.",
+        durationInFrames: 240,
 };

@@ -7,21 +7,21 @@ export type KeyPhrase = {
 
 export const keyPhraseData: KeyPhrase[] = [
   {
-    phrase: "Same here.",
-    meaning: "私も同じ。／こっちも同じ。",
-    memo: "相手の発言に「自分もそう」と返すときに使える。",
-    example: "A: I’m so tired today. / B: Same here.",
+    phrase: "get a lot of attention",
+    meaning: "大きな注目を集める",
+    memo: "みんなが気にしている話題について話すときに使える表現。",
+    example: "This topic is getting a lot of attention.",
   },
   {
-    phrase: "Fair enough.",
-    meaning: "まあそうだね。／それはわかる。",
-    memo: "相手の意見を受け入れたり、軽く納得するときに使える。",
-    example: "A: I just like the atmosphere. / B: Fair enough.",
+    phrase: "affect our daily lives",
+    meaning: "私たちの日常生活に影響を与える",
+    memo: "物価、天候、ニュースなどが生活に関係するときに使える表現。",
+    example: "interest rates can affect our daily lives.",
   },
   {
-    phrase: "Not really.",
-    meaning: "あんまり。／そうでもない。",
-    memo: "強く否定しすぎず、やわらかく返すときに使える。",
-    example: "A: Do you know what that means? / B: Not really.",
+    phrase: "make sense",
+    meaning: "納得できる/理にかなっている",
+    memo: "相手の説明を聞いて「なるほど」と言いたいときに使える表現。",
+    example: "I've heard prices are still high, so that makes sense.",
   },
 ];

@@ -46,7 +46,7 @@ export const CharacterLayer: React.FC<CharacterLayerProps> = ({
         style={{
           position: "absolute",
           right: -110,
-          bottom: -80,
+          bottom: -50,
           height: 640,
           opacity: 1,
           filter: noOneIsActive || yoshiIsActive ? activeFilter : inactiveFilter,

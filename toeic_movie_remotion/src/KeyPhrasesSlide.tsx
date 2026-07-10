@@ -47,7 +47,6 @@ export const KeyPhrasesSlide: React.FC<KeyPhrasesSlideProps> = ({
             fontWeight: 900,
             color: "#202020",
             textAlign: "center",
-            marginBottom: 26,
           }}
         >
           今日の重要フレーズ
@@ -66,7 +65,7 @@ export const KeyPhrasesSlide: React.FC<KeyPhrasesSlideProps> = ({
               style={{
                 backgroundColor: "rgba(255, 255, 255, 0.55)",
                 borderRadius: 22,
-                padding: "16px 22px",
+                padding: "10px 22px",
                 border: "2px solid rgba(255, 255, 255, 0.72)",
               }}
             >

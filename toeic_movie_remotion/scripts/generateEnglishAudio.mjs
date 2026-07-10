@@ -17,18 +17,13 @@ const FFPROBE_COMMAND = "ffprobe";
 // シャドーイング①②の文ごとの間隔
 const SHADOWING_GAP_SECONDS = 1.5;
 
-// 今日の話題・確認問題ナレーションの間隔
-const NARRATION_GAP_SECONDS = 2;
-
 const subtitleDataPath = path.join(projectRoot, "src", "subtitleTemplateData.ts");
-const narrationDataPath = path.join(projectRoot, "src", "narrationData.ts");
 const audioDir = path.join(projectRoot, "public", "audio");
 const tempDir = path.join(audioDir, "_temp_wav");
 const audioDurationsPath = path.join(projectRoot, "src", "audioDurations.ts");
 
 const takaModel = path.join(projectRoot, "models", "en_US-danny-low.onnx");
 const yoshiModel = path.join(projectRoot, "models", "en_US-ryan-medium.onnx");
-const narratorModel = path.join(projectRoot, "models", "en_US-lessac-medium.onnx");
 
 fs.mkdirSync(audioDir, { recursive: true });
 fs.mkdirSync(tempDir, { recursive: true });
@@ -41,10 +36,8 @@ const checkFile = (filePath, label) => {
 
 checkFile(PIPER_COMMAND, "piper.exe");
 checkFile(subtitleDataPath, "subtitleTemplateData.ts");
-checkFile(narrationDataPath, "narrationData.ts");
 checkFile(takaModel, "TAKA model");
 checkFile(yoshiModel, "YOSHI model");
-checkFile(narratorModel, "Narrator model");
 
 const runCommand = (command, args, inputText = null) => {
   return new Promise((resolve, reject) => {
@@ -218,6 +211,20 @@ const concatWavsToMp3 = async (wavPaths, outputMp3Path, listName) => {
   await convertWavToMp3(concatWavPath, outputMp3Path);
 };
 
+// 以前作った余分な音声が残っていたら削除
+const extraAudioFiles = [
+  "narration-topic.mp3",
+  "narration-q1.mp3",
+  "narration-q2.mp3",
+];
+
+for (const fileName of extraAudioFiles) {
+  const filePath = path.join(audioDir, fileName);
+  if (fs.existsSync(filePath)) {
+    fs.unlinkSync(filePath);
+  }
+}
+
 const subtitleFile = fs.readFileSync(subtitleDataPath, "utf-8");
 
 const blockRegex =
@@ -240,71 +247,22 @@ if (lines.length === 0) {
   throw new Error("No subtitle lines found.");
 }
 
-const narrationFile = fs.readFileSync(narrationDataPath, "utf-8");
-
-const readStringArray = (fileText, constName) => {
-  const arrayRegex = new RegExp(
-    `export\\s+const\\s+${constName}\\s*=\\s*\\[([\\s\\S]*?)\\]\\s*as\\s+const`
-  );
-
-  const match = fileText.match(arrayRegex);
-
-  if (!match) {
-    throw new Error(`${constName} not found.`);
-  }
-
-  return [...match[1].matchAll(/"((?:\\.|[^"\\])*)"/g)].map((item) => {
-    return normalizeTextForTts(JSON.parse(`"${item[1]}"`));
-  });
-};
-
-const topicNarrationLines = readStringArray(
-  narrationFile,
-  "topicNarrationLines"
-);
-
-const quizObjectRegex =
-  /\{[\s\S]*?questionNumber:\s*(?<questionNumber>\d+)[\s\S]*?audioSrc:\s*"(?<audioSrc>(?:\\.|[^"\\])*)"[\s\S]*?text:\s*"(?<text>(?:\\.|[^"\\])*)"[\s\S]*?\}/g;
-
-const quizNarrations = [];
-
-for (const match of narrationFile.matchAll(quizObjectRegex)) {
-  quizNarrations.push({
-    questionNumber: Number(match.groups.questionNumber),
-    audioSrc: JSON.parse(`"${match.groups.audioSrc}"`),
-    text: normalizeTextForTts(JSON.parse(`"${match.groups.text}"`)),
-  });
-}
-
-if (quizNarrations.length === 0) {
-  throw new Error("quizNarrationData not found.");
-}
-
 const audioDurations = {};
 
 console.log(`Found ${lines.length} subtitle lines.`);
 console.log(`Shadowing gap seconds: ${SHADOWING_GAP_SECONDS}`);
-console.log(`Narration gap seconds: ${NARRATION_GAP_SECONDS}`);
 console.log("TAKA model: en_US-danny-low");
 console.log("YOSHI model: en_US-ryan-medium");
-console.log("Narrator model: en_US-lessac-medium");
 
 const shadowingGapWavPath = path.join(
   tempDir,
   `gap-shadowing-${SHADOWING_GAP_SECONDS}.wav`
 );
 
-const narrationGapWavPath = path.join(
-  tempDir,
-  `gap-narration-${NARRATION_GAP_SECONDS}.wav`
-);
-
 await createGapWav(shadowingGapWavPath, SHADOWING_GAP_SECONDS);
-await createGapWav(narrationGapWavPath, NARRATION_GAP_SECONDS);
 
 // 1. 英語字幕・英日字幕用の文ごとの音声
-// ここには無音を入れない。
-// スライド側で audioTiming.ts によって +3秒する。
+// public/audio/en-01.mp3 ～ en-14.mp3 を生成
 for (let i = 0; i < lines.length; i++) {
   const line = lines[i];
   const fileNumber = String(i + 1).padStart(2, "0");
@@ -326,7 +284,8 @@ for (let i = 0; i < lines.length; i++) {
   audioDurations[audioSrc] = Number(durationSeconds.toFixed(3));
 }
 
-// 2. シャドーイング①②共通音声：文ごとの間隔は1.5秒
+// 2. シャドーイング①②共通音声
+// public/audio/shadowing-english.mp3 を生成
 const shadowingWavs = [];
 
 for (let i = 0; i < lines.length; i++) {
@@ -353,71 +312,7 @@ audioDurations["audio/shadowing-english.mp3"] = Number(
   (await getAudioDurationSeconds(shadowingMp3Path)).toFixed(3)
 );
 
-// 3. 今日の話題ナレーション：文ごとの間隔は2秒
-const topicWavs = [];
-
-for (let i = 0; i < topicNarrationLines.length; i++) {
-  const fileNumber = String(i + 1).padStart(2, "0");
-
-  const rawWavPath = path.join(tempDir, `raw-topic-${fileNumber}.wav`);
-  const normalizedWavPath = path.join(tempDir, `topic-${fileNumber}.wav`);
-
-  console.log(`Topic ${fileNumber}: ${topicNarrationLines[i]}`);
-
-  await generateWavWithPiper(topicNarrationLines[i], narratorModel, rawWavPath);
-  await normalizeWav(rawWavPath, normalizedWavPath);
-
-  topicWavs.push(normalizedWavPath);
-
-  if (i !== topicNarrationLines.length - 1) {
-    topicWavs.push(narrationGapWavPath);
-  }
-}
-
-const topicMp3Path = path.join(audioDir, "narration-topic.mp3");
-
-console.log("Creating narration-topic.mp3...");
-await concatWavsToMp3(topicWavs, topicMp3Path, "narration-topic");
-
-audioDurations["audio/narration-topic.mp3"] = Number(
-  (await getAudioDurationSeconds(topicMp3Path)).toFixed(3)
-);
-
-// 4. 確認問題ナレーション：同じ音声を2回、間隔は2秒
-for (const quiz of quizNarrations) {
-  const rawWavPath = path.join(
-    tempDir,
-    `raw-single-narration-q${quiz.questionNumber}.wav`
-  );
-
-  const normalizedWavPath = path.join(
-    tempDir,
-    `single-narration-q${quiz.questionNumber}.wav`
-  );
-
-  console.log(`Question ${quiz.questionNumber}: ${quiz.text}`);
-
-  await generateWavWithPiper(quiz.text, narratorModel, rawWavPath);
-  await normalizeWav(rawWavPath, normalizedWavPath);
-
-  const outputMp3Path = path.join(
-    projectRoot,
-    "public",
-    quiz.audioSrc.replaceAll("/", path.sep)
-  );
-
-  await concatWavsToMp3(
-    [normalizedWavPath, narrationGapWavPath, normalizedWavPath],
-    outputMp3Path,
-    `concat-narration-q${quiz.questionNumber}`
-  );
-
-  audioDurations[quiz.audioSrc] = Number(
-    (await getAudioDurationSeconds(outputMp3Path)).toFixed(3)
-  );
-}
-
-// 5. 音声長さファイルを生成
+// 3. audioDurations.ts はRemotion側で必要なので更新する
 const durationFileContent = `export const audioDurations = ${JSON.stringify(
   audioDurations,
   null,
@@ -433,11 +328,8 @@ fs.writeFileSync(audioDurationsPath, durationFileContent, "utf-8");
 fs.rmSync(tempDir, { recursive: true, force: true });
 
 console.log("Done.");
-console.log("Output files:");
-console.log("- public/audio/en-01.mp3 ...");
+console.log("Output audio files:");
+console.log("- public/audio/en-01.mp3 ... public/audio/en-14.mp3");
 console.log("- public/audio/shadowing-english.mp3");
-console.log("- public/audio/narration-topic.mp3");
-console.log("- public/audio/narration-q1.mp3");
-console.log("- public/audio/narration-q2.mp3");
-console.log("- src/audioDurations.ts");
+console.log("- src/audioDurations.ts updated");
 console.log("- temporary wav files removed");

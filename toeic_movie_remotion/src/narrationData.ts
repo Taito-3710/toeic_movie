@@ -1,20 +1,20 @@
 export const topicNarrationLines = [
-  "The FIFA World Cup is finally here.",
-  "This year, it is hosted by the United States, Canada, and Mexico.",
-  "More teams are playing than ever before.",
-  "Even people who do not usually watch soccer can enjoy the excitement.",
-  "For many fans in Japan, the hard part is staying up late to watch the games.",
+  "Recently, Japan’s interest rates have become an important economic topic.",
+  "The Bank of Japan’s policy decisions are getting a lot of attention.",
+  "Some people are worried about inflation, while others are concerned about the economy.",
+  "Higher interest rates can affect loans, savings, and business costs.",
+  "This is why money news can be closely connected to our daily lives.",
 ] as const;
 
 export const quizNarrationData = [
   {
     questionNumber: 1,
     audioSrc: "audio/narration-q1.mp3",
-    text: "Question 1. What is already in danger for YOSHI? A. His wallet. B. His sleep schedule. C. His phone battery. D. His homework.",
+    text: "Question1. What is getting a lot of attention in Japan? A. The Bank of Japan’s policy decisions. B. The cost of traveling abroad. C. The results of a company survey. D. The price of imported food.",
   },
   {
     questionNumber: 2,
     audioSrc: "audio/narration-q2.mp3",
-    text: "Question 2. Why does TAKA say, \"It sounds smart\"? A. Because he really understands soccer tactics. B. Because he wants to sound like he knows soccer. C. Because he is a professional coach. D. Because he does not like soccer.",
+    text: "Question2. What can higher interest rates affect? A. Public transportation and school schedules. B. Loans, savings, and business costs. C. Weather forecasts and energy use. D. Sports events and ticket prices.",
   },
 ] as const;
