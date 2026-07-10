@@ -7,21 +7,21 @@ export type KeyPhrase = {
 
 export const keyPhraseData: KeyPhrase[] = [
   {
-    phrase: "get a lot of attention",
-    meaning: "大きな注目を集める",
-    memo: "みんなが気にしている話題について話すときに使える表現。",
-    example: "This topic is getting a lot of attention.",
+    phrase: "I’m thinking about it.",
+    meaning: "考え中／迷ってる",
+    memo: "誘い・予定・買い物など、まだ決めていない時に使える。",
+    example: "I’m thinking about it.",
   },
   {
-    phrase: "affect our daily lives",
-    meaning: "私たちの日常生活に影響を与える",
-    memo: "物価、天候、ニュースなどが生活に関係するときに使える表現。",
-    example: "interest rates can affect our daily lives.",
+    phrase: "I’m a little worried about ～.",
+    meaning: "～が少し心配",
+    memo: "天気・人混み・テスト・値段など色々入れ替えられる",
+    example: "I’m a little worried about the crowds.",
   },
   {
-    phrase: "make sense",
-    meaning: "納得できる/理にかなっている",
-    memo: "相手の説明を聞いて「なるほど」と言いたいときに使える表現。",
-    example: "I've heard prices are still high, so that makes sense.",
+    phrase: "～ is too good to ignore.",
+    meaning: "～が良すぎて無視できない",
+    memo: "食べ物・チャンス・アイデア・景色など、良すぎて見逃せないものに幅広く使える。",
+    example: "It smells too good to ignore.",
   },
 ];

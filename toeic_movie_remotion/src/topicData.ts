@@ -7,10 +7,8 @@ export type TopicData = {
 export const topicData: TopicData = {
   title: "今日の話題",
   body:
-        "Recently, Japan’s interest rates have become an important economic topic.\n" +
-        "The Bank of Japan’s policy decisions are getting a lot of attention\n" +
-        "Some people are worried about inflation, while others are concerned about the economy.\n" +
-        "Higher interest rates can affect loans, savings, and business costs.\n" +
-        "This is why money news can be closely connected to our daily lives.",
-        durationInFrames: 240,
+    "Summer festival season is here.\n" +
+    "It is one of the best parts of summer, with yukata,traditional games, and a special atmosphere you can only feel at this time of year.\n" +
+    "For many people, summer festivals are a chance to enjoy the season and make fun memories with friends.\n",
+  durationInFrames: 240,
 };

@@ -13,41 +13,35 @@ export type QuizData = {
 export const quizData: QuizData[] = [
   {
     questionNumber: 1,
-    question: "What is getting a lot of attention in Japan?",
+    question: "What does YOSHI want to see at the summer festival?",
     choices: [
-      { label: "A", 
-        text: "The Bank of Japan’s policy decisions." },
-      { label: "B", 
-        text: "The cost of traveling abroad." },
-      { label: "C", 
-        text: "The results of a company survey." },
-      { label: "D", 
-        text: "The price of imported food." },
+      { label: "A", text: "The fireworks" },
+      { label: "B", text: "The traditional games" },
+      { label: "C", text: "The food stalls" },
+      { label: "D", text: "The music show" },
     ],
     answer: "A",
   },
   {
     questionNumber: 2,
-    question: "What can higher interest rates affect?",
+    question: "Why does TAKA want to get there early?",
     choices: [
       {
         label: "A",
-        text: "Public transportation and school schedules.",
-      },
+        text: "To buy yakisoba first",},
       {
         label: "B",
-        text: "Loans, savings, and business costs.",
+        text: "To avoid the rain",
       },
       {
         label: "C",
-        text: "Weather forecasts and energy use.",
+        text: "To find a good spot for the fireworks",
       },
       {
         label: "D",
-        text: "Sports events and ticket prices.",
+        text: "To meet his friend at the station",
       },
     ],
-    answer: "B",
+    answer: "C"
   },
 ];
-
